@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🥰*क्या आप मेरी GF बनोगी?*🥰</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Arial', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(180deg, #f39c12 0%, #e67e22 50%, #d35400 100%);
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            overflow: hidden;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 400px;
+            width: 100%;
+        }
+
+        h1 {
+            color: #ffffff;
+            font-size: 2.2rem;
+            margin-bottom: 5px;
+            font-family: 'Georgia', serif;
+            text-shadow: 1px 1px 4px rgba(0,0,0,0.2);
+        }
+
+        .target-name {
+            color: #ffffff;
+            font-size: 2rem;
+            font-weight: bold;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+        }
+
+        .from-text {
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 1.1rem;
+            margin-bottom: 40px;
+        }
+
+        .yes-btn {
+            background: linear-gradient(90deg, #ff416c, #ff4b2b);
+            color: white;
+            border: none;
+            padding: 15px 50px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            border-radius: 30px;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(255, 65, 108, 0.4);
+            transition: transform 0.2s;
+            margin-bottom: 40px;
+            display: inline-block;
+            text-decoration: none;
+        }
+
+        .yes-btn:active {
+            transform: scale(0.95);
+        }
+
+        .hint-text {
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 20px;
+            font-style: italic;
+            font-size: 1rem;
+            margin-bottom: 15px;
+            display: inline-block;
+            backdrop-filter: blur(5px);
+        }
+
+        .no-btn {
+            background: rgba(255, 255, 255, 0.25);
+            color: white;
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            padding: 10px 30px;
+            font-size: 1rem;
+            border-radius: 20px;
+            cursor: pointer;
+            position: absolute;
+            transition: all 0.2s ease;
+        }
+
+        .success-message {
+            display: none;
+            color: white;
+            font-size: 1.5rem;
+            font-weight: bold;
+            animation: pop 0.5s ease-out;
+            padding: 20px;
+            line-height: 1.6;
+            max-width: 450px;
+        }
+
+        @keyframes pop {
+            0% { transform: scale(0.5); }
+            100% { transform: scale(1); }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Background Audio Element -->
+    <audio id="bg-music" loop>
+        <source src="https://www.image2url.com/r2/default/audio/1780738494557-8966ac92-259e-463a-938f-1d94e0498d14.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- Main Proposal Screen -->
+    <div class="container" id="main-card">
+        <h1>🥰*क्या आप मेरी GF बनोगी?*🥰</h1>
+        <div class="target-name">💘💕❤POOJA❤💕💘</div>
+        <div class="from-text">From: ❤💕💘RAJNISH ❤💕🥰</div>
+
+        <button class="yes-btn" onclick="sayYes(event)">Yes 💕</button>
+
+        <br>
+        <div class="hint-text">*एक बार तो हाँ कहो न🥺, No के पीछे मत परो हाँ कहो और देखो😍*🥺</div>
+        <br>
+        
+        <button class="no-btn" id="no-button" onmouseover="moveButton(event)" onclick="moveButton(event)">No 😏</button>
+    </div>
+
+    <!-- Success Screen -->
+    <div class="success-message" id="success-screen">
+      *मैं आपको बहुत ज्यादा प्यार करने लगा हुँ। मुझे आपके सामने बोलने की हिम्मत नहीं हुआ इसीलिए ये बनाकर आपको भेजा है। ❤I Love You ❤( बहुत ज्यादा)।  मुझे कोई और बोले तो भरोशा नहीं है इसीलिए मैं आपके मुँह से खुद सुनना चाहता हूँ आपका क्या विचार है हाँ या ना आप खुद से मुझे सिर्फ एक बार बोल दे उसके बाद कभी भी नही तंग करूँगा लेकिन सिर्फ एक बार खुद बोल दीजिए। Please* 💖👩‍❤️‍👨✨
+    </div>
+
+    <script>
+        const music = document.getElementById('bg-music');
+
+        function moveButton(e) {
+            e.stopPropagation(); 
+            const noBtn = document.getElementById('no-button');
+            const x = Math.random() * (window.innerWidth - noBtn.offsetWidth - 20);
+            const y = Math.random() * (window.innerHeight - noBtn.offsetHeight - 20);
+            
+            noBtn.style.left = `${x}px`;
+            noBtn.style.top = `${y}px`;
+            noBtn.style.position = 'absolute';
+        }
+
+        function sayYes(e) {
+            e.stopPropagation(); 
+            document.getElementById('main-card').style.display = 'none';
+            document.getElementById('success-screen').style.display = 'block';
+            
+            music.push = false; // logic fix
+            music.play().catch(error => {
+                console.log("Audio play failed:", error);
+            });
+        }
+    </script>
+</body>
+</html>
